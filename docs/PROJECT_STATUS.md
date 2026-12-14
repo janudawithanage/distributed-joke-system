@@ -50,7 +50,7 @@ All 8 issues found during an end-to-end review of the running system have been r
 | MySQL | ✅ Schema correct (`utf8mb4_0900_ai_ci`); 5 types, 11 seed jokes |
 | RabbitMQ | ✅ All queues and fanout exchange configured; 0 stale messages |
 | Auth mode (local) | ✅ Dev/demo mode — full moderation pipeline works without Auth0 login |
-| Azure VMs (VM1–VM4) | ⏸️ Deallocated to avoid ongoing cost — re-provisionable with Terraform |
+| Azure VMs (VM1–VM4) | ❌ Gone — the temporary subscription they ran on has expired |
 | GitHub Actions | ✅ `validate.yml` runs on every push/PR; five manual (`workflow_dispatch`) deploy workflows |
 
 ---

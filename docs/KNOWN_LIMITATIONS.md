@@ -1,15 +1,21 @@
 # Known Limitations
 
-## Azure Deployment Uptime
+## The Azure Environment No Longer Exists
 
-The Azure VMs (VM1–VM4) run on a pay-as-you-go subscription and may be deallocated to save costs.
+The deployment ran on a temporary Azure subscription that has since expired. The four VMs, their networking and the resource group are gone, so there is no live environment to point at and no public endpoints to demo.
 
-**If the Azure environment is unavailable:**
-- All features work fully in local Docker (`docker compose up -d`)
-- Run `node test-flows.js` for evidence of a working, tested system
-- See [DEPLOYMENT.md](DEPLOYMENT.md) to re-provision the environment from scratch with Terraform
+**What to use instead:**
+- The full system runs in local Docker (`docker compose up -d`)
+- `node test-flows.js` exercises the whole pipeline end to end against that local stack
 
-**To check / restart the Azure environment:**
+**Re-provisioning is not a single `terraform apply`.** The Terraform in `infra/terraform/` provisions the moderate VM and the Kong VM, but it reads the resource group, virtual network and subnet via `data` sources rather than creating them, and it assumes VM1 and VM2 already exist. Against a fresh subscription you would need to:
+
+1. Create the resource group, VNet and subnet, and stand up VM1 and VM2 (see [DEPLOYMENT.md](DEPLOYMENT.md))
+2. Set the new `subscription_id` and IP values in `terraform.tfvars`
+3. Then run `terraform apply` for VM3 and VM4
+
+The commands below only work while such an environment is live:
+
 ```bash
 # Get current Kong IP
 terraform -chdir=infra/terraform output -raw kong_public_ip

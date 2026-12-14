@@ -4,7 +4,9 @@ This guide takes you from a fresh clone to a fully running Azure deployment
 and explains how to keep it up to date.  Read it top to bottom the first time;
 for subsequent deploys jump straight to [Redeploy steps](#redeploy-steps).
 
-> **⚠️ Azure status:** VMs may be deallocated to save costs. All services work fully in local Docker — see [LOCAL_RUN.md](LOCAL_RUN.md).
+> **⚠️ Azure status:** the environment this guide provisioned is gone — the temporary subscription it ran on
+> has expired. The steps below are kept as a record of how it was built and are still valid against a fresh
+> subscription, but nothing here is live. To run the system now, see [LOCAL_RUN.md](LOCAL_RUN.md).
 
 ---
 
