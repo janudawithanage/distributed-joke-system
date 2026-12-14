@@ -1,5 +1,5 @@
 -- =====================================================
--- CO3404 Distributed Systems – Database Init Script
+-- Distributed Joke System – Database Init Script
 -- File: db/init.sql
 --
 -- This file is mounted into the MySQL container at:

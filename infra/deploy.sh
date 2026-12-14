@@ -22,7 +22,7 @@
 #   3. ./infra/deploy.sh
 #
 # Run from the project root directory:
-#   cd /path/to/co3404-distributed-joke-system
+#   cd /path/to/distributed-joke-system
 #   ./infra/deploy.sh
 #
 # What this script does on each VM:

@@ -13,7 +13,7 @@ No local databases or message brokers are required. Everything runs in Docker.
 
 ```bash
 git clone <repo-url>
-cd co3404-distributed-joke-system
+cd distributed-joke-system
 cp .env.example .env
 ```
 
@@ -67,12 +67,12 @@ Starts MongoDB instead of MySQL. `joke-service` and `etl-service` automatically 
 
 | URL | Service | Port mapping |
 |---|---|---|
-| http://localhost:3000 | joke-service | host 3000 → container 4000 |
+| http://localhost:3100 | joke-service | host 3100 → container 4000 |
 | http://localhost:3200 | submit-service | host 3200 → container 4200 |
 | http://localhost:3300 | moderate-service | host 3300 → container 4300 |
 | http://localhost:3001/health | etl-service | host 3001 → container 4001 |
 | http://localhost:15672 | RabbitMQ management | `guest` / `guest` |
-| localhost:3306 | MySQL | `jokeuser` / `jokepassword` |
+| localhost:3307 | MySQL | host 3307 → container 3306; `jokeuser` / `jokepassword` |
 
 ---
 

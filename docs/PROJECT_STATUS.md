@@ -1,6 +1,8 @@
-# Final Status
+# Project Status
 
-> **Date:** 3 April 2026
+Current status of the project: what works, what has been fixed, and where it runs.
+
+> **Last reviewed:** 14 December 2026
 
 ---
 
@@ -17,13 +19,15 @@ node test-flows.js
 | Failed | **0** |
 | Warnings | 1 (benign) |
 
-**The 1 warning** (FLOW 9): auth mode reports `dev` locally. This is the correct value for a stack with `AUTH_ENABLED=false`. The test validates the JSON shape of `/auth-status` — it passes.
+**The 1 warning** (FLOW 11): Kong's `/mq-admin` route returns `200` instead of `403` in local Docker. The `ip-restriction` plugin allows the Azure VNet range, and the Docker bridge network (`172.x`) is not in that list, so the route is correctly restricted in the Azure topology but open to containers locally. Expected behaviour, not a defect.
+
+> **Re-running the suite:** FLOW 4 deliberately exhausts Kong's rate limits (5/min on `GET /joke/:type`, 10/min on `POST /submit`). Running the suite twice inside the same minute makes the next run's Kong checks return `429`, producing 2 spurious failures. Allow ~60 seconds between runs for an accurate result.
 
 ---
 
 ## Bug Fixes Applied
 
-All 8 bugs identified in the visual audit report have been resolved:
+All 8 issues found during an end-to-end review of the running system have been resolved:
 
 | ID | Description | Fix |
 |---|---|---|
@@ -46,17 +50,17 @@ All 8 bugs identified in the visual audit report have been resolved:
 | MySQL | ✅ Schema correct (`utf8mb4_0900_ai_ci`); 5 types, 11 seed jokes |
 | RabbitMQ | ✅ All queues and fanout exchange configured; 0 stale messages |
 | Auth mode (local) | ✅ Dev/demo mode — full moderation pipeline works without Auth0 login |
-| Azure VMs (VM1–VM4) | ⚠️ May be deallocated (pay-as-you-go subscription) |
-| GitHub Actions CI/CD | ✅ Workflows for joke, submit, moderate, etl, kong — all passing |
+| Azure VMs (VM1–VM4) | ⏸️ Deallocated to avoid ongoing cost — re-provisionable with Terraform |
+| GitHub Actions | ✅ `validate.yml` runs on every push/PR; five manual (`workflow_dispatch`) deploy workflows |
 
 ---
 
-## Commit History
+## Recent Commits
 
 ```
-5d1688f  chore: deep cleanup — remove dead code, stale files, doc fixes
-9ecc397  fix: BUG-L3 live DB migration + BUG-L5 auth warnings + test hygiene
-1be599f  fix: final audit pass — all critical and significant bugs resolved
+bfc118e  refactor: implement shared UI styling, icons, and navigation components
+cd46a4e  ci: convert deploy workflows to manual-only (workflow_dispatch)
+b7aa021  chore: standardise project naming and remove internal references
 ```
 
 ---
@@ -69,7 +73,7 @@ docker compose up -d
 
 # Run the full test suite
 node test-flows.js
-# Expected: 58 pass · 0 fail · 1 warning
+# Expected on a rested stack: 59 checks — 58 pass · 0 fail · 1 warning
 
 # Spot-check key routes
 curl http://localhost:8000/types

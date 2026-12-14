@@ -11,7 +11,7 @@
  *   KONG_BASE=http://kong:80 node test-flows.js
  *
  * Defaults target localhost ports from docker-compose:
- *   joke-service     http://localhost:3000
+ *   joke-service     http://localhost:3100
  *   submit-service   http://localhost:3200
  *   moderate-service http://localhost:3300
  *   etl-service      http://localhost:3001
@@ -88,7 +88,7 @@ async function drainQueue(modUrl) {
 // MAIN TEST RUNNER
 // ═════════════════════════════════════════════════════════════════════════════
 (async () => {
-  const JOKE = process.env.JOKE_BASE     || 'http://localhost:3000';
+  const JOKE = process.env.JOKE_BASE     || 'http://localhost:3100';
   const SUBM = process.env.SUBMIT_BASE   || 'http://localhost:3200';
   const MOD  = process.env.MODERATE_BASE || 'http://localhost:3300';
   const ETL  = process.env.ETL_BASE      || 'http://localhost:3001';

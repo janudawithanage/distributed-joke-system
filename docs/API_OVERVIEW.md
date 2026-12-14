@@ -199,7 +199,7 @@ Every service exposes `GET /health` returning HTTP 200 with `{ "status": "ok" }`
 | URL | Service |
 |---|---|
 | http://localhost:8000/joke-health | joke-service (via Kong) |
-| http://localhost:3000/health | joke-service (direct) |
+| http://localhost:3100/health | joke-service (direct) |
 | http://localhost:3200/health | submit-service (direct) |
 | http://localhost:3300/health | moderate-service (direct) |
 | http://localhost:3001/health | etl-service (direct) |

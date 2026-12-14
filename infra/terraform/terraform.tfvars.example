@@ -8,7 +8,7 @@
 #            It is already in .gitignore.
 # =============================================================================
 
-# Your Azure for Students subscription ID
+# Your Azure subscription ID
 # Run: az account show --query id -o tsv
 subscription_id = "YOUR_SUBSCRIPTION_ID_HERE"
 

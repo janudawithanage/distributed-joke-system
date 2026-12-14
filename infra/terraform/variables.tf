@@ -19,7 +19,7 @@ variable "resource_group_name" {
 }
 
 variable "location" {
-  description = "Azure region — must be university-allowed (malaysiawest confirmed working)"
+  description = "Azure region — malaysiawest confirmed working for this subscription"
   type        = string
   default     = "malaysiawest"
 }
@@ -129,7 +129,7 @@ variable "moderate_docker_image" {
 variable "rate_limit_per_minute" {
   description = <<-EOT
     Max requests per minute to the Joke API per client IP.
-    Set deliberately low (5) for assignment demonstration.
+    Set deliberately low (5) so the limit is easy to demonstrate.
     Trigger the limit by sending 6+ requests in under 60 seconds.
   EOT
   type    = number

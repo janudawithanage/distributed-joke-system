@@ -311,7 +311,7 @@ Run `./infra/scripts/redeploy-kong.sh` with `KONG_IP=<ip>`.
 ### `deploy.sh` exits with "ERROR: PROJECT_ROOT" or empty path
 The script must be run from the **project root**, not from inside `infra/`.
 ```bash
-cd /path/to/co3404-distributed-joke-system
+cd /path/to/distributed-joke-system
 ./infra/deploy.sh
 ```
 

@@ -36,9 +36,15 @@ infra/terraform/terraform.tfstate
 infra/terraform/terraform.tfstate.backup
 infra/terraform/terraform.tfvars
 infra/terraform/*.tfplan
-# Safety net — catch any *.tfstate that lands anywhere else in the repo
+# Safety net — catch Terraform state/vars/cache anywhere else in the repo
 *.tfstate
+*.tfstate.*
 *.tfstate.backup
+*.tfvars
+!*.tfvars.example
+.terraform/
+**/.terraform/
+.terraform.lock.hcl
 
 # ── Kong generated/secret files ──────────────────────────────────────────────
 # kong.yml is the production Kong declarative config for VM4.
